@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Collectors Vault</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101010;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  text-align: center;
+  background: #080808;
+  border-bottom: 2px solid #c9a448;
+}
+.logo { color: #d9b65b; font-size: 25px; font-weight: bold; }
+.tagline { color: #aaa; margin-top: 7px; font-size: 12px; }
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: #191919;
+}
+nav button {
+  background: #292929;
+  color: white;
+  border: 1px solid #b99a4b;
+  padding: 12px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+nav button:hover { background: #b99a4b; color: black; }
+main { max-width: 1050px; margin: auto; padding: 25px 18px; }
+h1 { color: #d9b65b; }
+.welcome {
+  background: linear-gradient(120deg,#242424,#111);
+  border: 1px solid #b99a4b;
+  border-radius: 12px;
+  padding: 25px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+.tile {
+  background: #202020;
+  border: 1px solid #555;
+  border-radius: 10px;
+  padding: 20px;
+}
+.tile h3 { color: #d9b65b; }
+.tile p { color: #bbb; }
+.action {
+  background: #c9a448;
+  color: #111;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  color: #888;
+  padding: 30px;
+  border-top: 1px solid #333;
+  margin-top: 35px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🔒 THE COLLECTORS VAULT</div>
+  <div class="tagline">YOUR COLLECTION. YOUR VAULT. YOUR LEGACY.</div>
+</header>
+<nav>
+  <button onclick="showPage('vault')">Your Vault</button>
+  <button onclick="showPage('folders')">Folders</button>
+  <button onclick="showPage('friends')">Friends</button>
+  <button onclick="showPage('messages')">Messages</button>
+</nav>
+<main>
+  <section class="welcome">
+    <h1 id="heading">Welcome to Your Vault</h1>
+    <p id="description">Your personal home for all your sports cards. Organize your collection, show it off, and connect with other collectors.</p>
+    <button class="action" onclick="showPage('vault')">Explore Your Vault</button>
+  </section>
+  <section class="grid">
+    <div class="tile">
+      <h3>🏆 Your Vault</h3>
+      <p>Keep all your sports cards organized in one place.</p>
+    </div>
+    <div class="tile">
+      <h3>📁 Folders</h3>
+      <p>Sort cards into basketball, football, baseball, and custom folders.</p>
+    </div>
+    <div class="tile">
+      <h3>👥 Friends</h3>
+      <p>Connect with friends and check out their collections.</p>
+    </div>
+    <div class="tile">
+      <h3>💬 Messages</h3>
+      <p>Keep up with conversations with other collectors.</p>
+    </div>
+  </section>
+</main>
+<footer>THE COLLECTORS VAULT · BUILT FOR COLLECTORS</footer>
+<script>
+function showPage(page) {
+  const pages = {
+    vault: ["Your Vault","Your sports card collection will live here."],
+    folders: ["Your Folders","Organize your cards by sport and custom folders."],
+    friends: ["Your Friends","Your collector friends will appear here."],
+    messages: ["Your Messages","Your conversations will appear here."]
+  };
+  document.getElementById("heading").textContent = pages[page][0];
+  document.getElementById("description").textContent = pages[page][1];
+}
+</script>
+</body>
+</html>
